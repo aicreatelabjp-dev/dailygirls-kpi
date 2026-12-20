@@ -40,9 +40,16 @@ table { width: 100%; border-collapse: collapse; font-size: .89rem; font-variant-
 th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; text-align: left; white-space: nowrap; }
 th { color: var(--muted); font-weight: 650; }
 .reference-label { color: #63318d; }
-#retention-chart { display: flex; gap: 4px; list-style: none; padding: 0; margin: 0; }
-.retention-point { min-width: 41px; flex: 1; max-width: 76px; text-align: center; font-size: .77rem; font-variant-numeric: tabular-nums; }
-.retention-track { height: 135px; display: flex; align-items: end; padding: 0 6px; border-bottom: 1px solid var(--line); background: repeating-linear-gradient(to top, transparent 0 calc(25% - 1px), var(--line) calc(25% - 1px) 25%); }
-.retention-track > span { display: block; width: 100%; background: var(--tiktok); border-radius: 3px 3px 0 0; }
-.retention-point b { display: block; padding: 4px 0; }
+.at-3 { --series: #126c61; }
+.at-5 { --series: #4a689f; }
+.at-7 { --series: #8a3cc0; }
+#retention-chart { display: grid; grid-template-columns: repeat(auto-fill,minmax(180px,1fr)); gap: 12px; }
+.retention-card { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.retention-card h3 { font-size: .9rem; margin: 0 0 5px; line-height: 1.45; }
+.retention-card small { display: block; color: var(--muted); margin-bottom: 10px; font-size: .73rem; }
+.retention-points { display: grid; gap: 7px; list-style: none; padding: 0; margin: 0; }
+.retention-point { display: grid; grid-template-columns: 2em minmax(0,1fr) 4em; align-items: center; gap: 6px; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.retention-point b { text-align: right; }
+.retention-track { height: 8px; background: var(--paper); border-radius: 3px; overflow: hidden; }
+.retention-track > span { display: block; height: 100%; background: var(--series); border-radius: 3px; }
 @media (max-width: 560px) { main { padding: 22px 0; } .plot { height: 180px; } }

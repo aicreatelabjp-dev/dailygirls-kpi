@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>DailyGirls 投稿KPI</title>
-  <link rel="stylesheet" href="./style.css?v=2">
-  <script src="./kpi-data.js?v=2" defer></script>
-  <script src="./dashboard.js?v=2" defer></script>
+  <link rel="stylesheet" href="./style.css?v=3">
+  <script src="./kpi-data.js?v=3" defer></script>
+  <script src="./dashboard.js?v=3" defer></script>
 </head>
 <body>
   <main>
@@ -22,7 +22,6 @@
         </select></label>
         <label>指標 <select id="metric">
           <option value="views">ビュー数</option><option value="likes">いいね数</option>
-          <option value="retention_percent">平均視聴率</option>
         </select></label>
       </div>
       <h2 id="chart-title"></h2>
@@ -33,22 +32,23 @@
       </div>
       <p id="empty" role="status" hidden>この時間帯の計測値はまだありません。</p>
       <div class="chart-shell"><div id="chart" aria-hidden="true"></div></div>
-      <p class="note">参考値は取得時点の累計です。時点別の実測値は取得でき次第表示します。平均視聴率は平均視聴秒数を動画尺で割った値です。</p>
+      <p class="note">参考値は取得時点の累計です。時点別の実測値は取得でき次第表示します。</p>
     </section>
     <section aria-labelledby="retention-title">
-      <h2 id="retention-title">秒ごとの視聴維持率</h2>
-      <div class="controls">
-        <label>投稿 <select id="retention-post"></select></label>
+      <h2 id="retention-title">TikTokの視聴維持率</h2>
+      <div class="legend retention-legend" aria-label="再生位置">
+        <span><i class="at-3"></i>3秒</span>
+        <span><i class="at-5"></i>5秒</span>
+        <span><i class="at-7"></i>7秒</span>
       </div>
       <p id="retention-status" class="note" role="status"></p>
-      <div class="chart-shell"><ol id="retention-chart" aria-label="各秒まで見続けた視聴者の割合"></ol></div>
-      <p class="note">上の時間切替が集計時点を指定します。秒ごとの割合は各動画の再生位置を表します。</p>
+      <div id="retention-chart" aria-label="投稿ごとの3秒・5秒・7秒時点の視聴維持率"></div>
     </section>
     <section aria-labelledby="table-title">
       <h2 id="table-title">投稿別の内訳</h2>
       <div class="table-shell">
         <table>
-          <thead><tr><th>投稿日</th><th>キャラクター</th><th>国</th><th>配信先</th><th>ビュー</th><th>いいね</th><th>平均視聴率</th><th>計測区分・取得時刻（JST）</th></tr></thead>
+          <thead><tr><th>投稿日</th><th>キャラクター</th><th>国</th><th>配信先</th><th>ビュー</th><th>いいね</th><th>計測区分・取得時刻（JST）</th></tr></thead>
           <tbody id="details"></tbody>
         </table>
       </div>
