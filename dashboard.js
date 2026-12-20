@@ -3,6 +3,7 @@
 const data = window.dailyGirlsKpi;
 const hour = document.getElementById("window");
 const metric = document.getElementById("metric");
+const retentionPost = document.getElementById("retention-post");
 const platforms = ["tiktok", "instagram"];
 const platformLabels = { tiktok: "TikTok", instagram: "Instagram" };
 const countFormat = new Intl.NumberFormat("ja-JP");
@@ -72,7 +73,47 @@ function render() {
       details.append(tr);
     }
   }
+  renderRetention();
 }
+
+function renderRetention() {
+  const list = document.getElementById("retention-chart");
+  const status = document.getElementById("retention-status");
+  list.replaceChildren();
+  const row = data?.rows?.[retentionPost.value];
+  const sample = row?.samples[hour.value];
+  if (!sample?.retention_curve?.length) {
+    status.textContent = row?.platform === "instagram"
+      ? "Instagramの秒別データは、現在の連携では取得できません。"
+      : "この集計時点の秒別データは未取得です。";
+    return;
+  }
+  const measuredAt = sample.as_of ?? sample.collected_at;
+  const date = measuredAt ? " · " + timeFormat.format(new Date(measuredAt)) + " JST" : "";
+  status.textContent = hour.selectedOptions[0].textContent + " · " +
+    (sample.status === "reference" ? "参考値" : "実測") + date;
+  for (const point of sample.retention_curve) {
+    const position = point.second + "秒";
+    const percent = format(point.percent, "retention_percent");
+    const item = create("li", "retention-point");
+    const track = create("div", "retention-track");
+    const bar = create("span");
+    bar.style.height = point.percent + "%";
+    track.append(bar);
+    item.append(create("b", "", percent), track, create("span", "", position));
+    list.append(item);
+  }
+}
+
+const posts = data?.rows ?? [];
+posts.forEach((row, index) => {
+  const option = create("option", "", [row.date, row.name, platformLabels[row.platform]].join(" · "));
+  option.value = index;
+  retentionPost.append(option);
+});
+const latestWithCurve = posts.findLastIndex(row => row.samples["72"]?.retention_curve?.length);
+if (latestWithCurve >= 0) retentionPost.value = latestWithCurve;
+retentionPost.addEventListener("change", renderRetention);
 
 document.getElementById("updated").textContent = data
   ? "データ更新 " + timeFormat.format(new Date(data.generatedAt)) + " JST"

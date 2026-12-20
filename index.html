@@ -35,6 +35,15 @@
       <div class="chart-shell"><div id="chart" aria-hidden="true"></div></div>
       <p class="note">参考値は取得時点の累計です。時点別の実測値は取得でき次第表示します。平均視聴率は平均視聴秒数を動画尺で割った値です。</p>
     </section>
+    <section aria-labelledby="retention-title">
+      <h2 id="retention-title">秒ごとの視聴維持率</h2>
+      <div class="controls">
+        <label>投稿 <select id="retention-post"></select></label>
+      </div>
+      <p id="retention-status" class="note" role="status"></p>
+      <div class="chart-shell"><ol id="retention-chart" aria-label="各秒まで見続けた視聴者の割合"></ol></div>
+      <p class="note">上の時間切替が集計時点を指定します。秒ごとの割合は各動画の再生位置を表します。</p>
+    </section>
     <section aria-labelledby="table-title">
       <h2 id="table-title">投稿別の内訳</h2>
       <div class="table-shell">
