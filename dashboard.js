@@ -57,7 +57,17 @@ function render() {
       }
       plot.append(slot);
     }
-    day.append(plot, create("time", "", date.slice(5).replace("-", "/")));
+    const labels = create("div", "day-labels");
+    const dateLabel = create("time", "", date.slice(5).replace("-", "/"));
+    dateLabel.dateTime = date;
+    labels.append(dateLabel);
+    const identities = new Map(posts.map(post => [JSON.stringify([post.name, post.country]), post]));
+    for (const post of identities.values()) {
+      const identity = create("div", "day-identity");
+      identity.append(create("strong", "", post.name), create("span", "", post.country));
+      labels.append(identity);
+    }
+    day.append(plot, labels);
     chart.append(day);
     for (const row of posts) {
       const sample = row.samples[checkpoint];
